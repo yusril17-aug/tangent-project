@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* ─── Tangent Design Tokens ─── */
+@theme {
+  --color-tangent-bg: #EBDCD2;
+  --color-tangent-surface: #F4F2F1;
+  --color-tangent-accent: #D82626;
+  --color-tangent-deep: #1D1807;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ─── Global Base ─── */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-tangent-bg);
+  color: var(--color-tangent-deep);
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ─── Grainy Texture Overlay ─── */
+.grainy-texture {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 300px 300px;
+}
+
+/* ─── Selection Style ─── */
+::selection {
+  background-color: var(--color-tangent-accent);
+  color: var(--color-tangent-surface);
+}
