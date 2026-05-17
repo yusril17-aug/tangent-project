@@ -9,9 +9,9 @@ export function Footer() {
 
       {/* Column 2: Navigation */}
       <div className="flex flex-col md:flex-row gap-6 md:justify-center text-[11px] font-mono font-bold pt-1">
-        <a className="hover:underline underline-offset-4 cursor-pointer">DOCUMENTATION</a>
-        <a className="hover:underline underline-offset-4 cursor-pointer">LICENSING TERMS</a>
-        <a className="hover:underline underline-offset-4 cursor-pointer">ARCHIVE</a>
+        <a href="#" className="hover:underline underline-offset-4">DOCUMENTATION</a>
+        <a href="#" className="hover:underline underline-offset-4">LICENSING TERMS</a>
+        <a href="#" className="hover:underline underline-offset-4">ARCHIVE</a>
       </div>
 
       {/* Column 3: Branding */}

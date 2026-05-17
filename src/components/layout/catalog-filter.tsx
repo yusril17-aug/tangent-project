@@ -99,7 +99,7 @@ export function CatalogFilter({
                 </div>
               </div>
 
-              {/* Group 2: Geometry Density — internal state */}
+              {/* Group 2: Geometry Density — TODO: wire to parent filter logic */}
               <div className="flex flex-col gap-3">
                 <span className="text-[10px] font-bold uppercase tracking-widest opacity-60">
                   GEOMETRY //
@@ -117,7 +117,7 @@ export function CatalogFilter({
                 </div>
               </div>
 
-              {/* Group 3: Properties — internal state */}
+              {/* Group 3: Properties — TODO: wire to parent filter logic */}
               <div className="flex flex-col gap-3">
                 <span className="text-[10px] font-bold uppercase tracking-widest opacity-60">
                   PROPERTIES //

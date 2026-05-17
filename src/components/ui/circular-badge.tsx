@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import { cn } from "@/lib/cn";
 
 interface CircularBadgeProps {
@@ -14,11 +11,6 @@ export function CircularBadge({
   size = 120,
   className,
 }: CircularBadgeProps) {
-  const textRef = useRef<SVGTextPathElement>(null);
-
-  useEffect(() => {
-    // Text is set via SVG textPath, no JS needed for rotation — pure CSS handles it
-  }, []);
 
   return (
     <div
@@ -48,7 +40,7 @@ export function CircularBadge({
           fontWeight="bold"
           letterSpacing="3"
         >
-          <textPath ref={textRef} href="#circlePath">
+          <textPath href="#circlePath">
             {text}
           </textPath>
         </text>

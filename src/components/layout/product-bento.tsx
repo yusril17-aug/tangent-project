@@ -67,13 +67,13 @@ export function ProductBento({ product }: ProductBentoProps) {
             <li className="flex justify-between items-center border-b border-tangent-deep/10 pb-3">
               <span className="text-tangent-deep/60 uppercase text-xs">Polygon Count</span>
               <span className="font-bold">
-                <MetricTicker value={parseInt(product.polyCount.replace(/,/g, ""))} />
+                <MetricTicker value={parseInt(product.polyCount.replace(/,/g, ""), 10) || 0} />
               </span>
             </li>
             <li className="flex justify-between items-center border-b border-tangent-deep/10 pb-3">
               <span className="text-tangent-deep/60 uppercase text-xs">Vertices</span>
               <span className="font-bold">
-                <MetricTicker value={parseInt(product.vertices.replace(/,/g, ""))} />
+                <MetricTicker value={parseInt(product.vertices.replace(/,/g, ""), 10) || 0} />
               </span>
             </li>
             <li className="flex justify-between items-center pb-1">

@@ -8,6 +8,7 @@ import { Panel } from "@/components/ui/panel";
 import { PRODUCTS_MOCK_DATA } from "@/lib/products";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import type { Variants } from "framer-motion";
 
 /* ─── Blueprint Preview ─── */
 function BlueprintPreview({ label }: { label: string }) {
@@ -24,7 +25,7 @@ function BlueprintPreview({ label }: { label: string }) {
 }
 
 /* ─── Asset Card ─── */
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 15 },
   visible: { opacity: 1, y: 0, transition: { ease: "easeOut", duration: 0.3 } },
   exit: { opacity: 0, y: -8, transition: { ease: "easeOut", duration: 0.15 } },
@@ -45,7 +46,10 @@ function AssetCard({
   formats: string[];
   polyCount: string;
 }) {
-  const polyLabel = polyCount.replace(",000", "K") + " POLY";
+  const rawPoly = parseInt(polyCount.replace(/,/g, ""), 10);
+  const polyLabel = !isNaN(rawPoly)
+    ? (rawPoly >= 1000 ? `${Math.round(rawPoly / 1000)}K` : String(rawPoly)) + " POLY"
+    : polyCount + " POLY";
 
   return (
     <motion.div variants={itemVariants} layout>
